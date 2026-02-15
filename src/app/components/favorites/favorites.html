@@ -1,0 +1,30 @@
+<div class="space-y-8">
+  <div>
+    <h2 class="text-3xl font-extrabold text-gray-900 tracking-tight">Twoje ulubione oferty</h2>
+    <p class="mt-2 text-lg text-gray-600">Lista ofert pracy, które zapisałeś do przejrzenia na później.</p>
+  </div>
+
+  <div *ngIf="favoriteJobs.length > 0" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+    <app-job-item 
+      *ngFor="let job of favoriteJobs" 
+      [job]="job" 
+      [isFavorite]="true"
+      (toggleFavorite)="onToggleFavorite($event)">
+    </app-job-item>
+  </div>
+
+  <div *ngIf="favoriteJobs.length === 0" class="text-center py-20 bg-white rounded-2xl border border-dashed border-gray-300">
+    <div class="mx-auto w-16 h-16 bg-gray-50 rounded-full flex items-center justify-center mb-4">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-gray-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+      </svg>
+    </div>
+    <h3 class="text-lg font-medium text-gray-900">Brak zapisanych ofert</h3>
+    <p class="mt-1 text-gray-500">Nie masz jeszcze żadnych ulubionych ofert pracy.</p>
+    <div class="mt-6">
+      <a routerLink="/jobs" class="inline-flex items-center px-4 py-2 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-colors">
+        Przeglądaj oferty
+      </a>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,27 @@
+
+1. OPIS PROJEKTU
+Aplikacja "Poszukiwacz Pracy" to nowoczesny agregator ofert pracy,
+umożliwiający użytkownikom przeglądanie aktualnych ogłoszeń,
+filtrowanie ich według stanowiska i lokalizacji oraz zarządzanie listą ulubionych ofert.
+
+2. WYMAGANIA FUNKCJONALNE
+- Wyświetlanie listy dostępnych ogłoszeń z kluczowymi informacjami.
+- Wyszukiwanie ofert po nazwie stanowiska/firmy oraz filtrowanie po mieście.
+- Szczegóły ogłoszenia.
+- Dodawanie i usuwanie ofert z listy dostępnej dla zalogowanych użytkowników.
+
+3. WYMAGANIA POZAFUNKCJONALNE
+- Wykorzystanie LocalStorage do zachowywania stanu zalogowania oraz listy ulubionych ofert.
+- Zastosowanie architektury Single Page Application oraz mechanizmu Angular Signals dla optymalnego renderowania.
+
+4. POTENCJALNI ODBIORCY
+- Osoby aktywnie poszukujące pracy.
+- Studenci i juniorzy monitorujący oferty na rynku pracy.
+
+5. KORZYŚCI DLA UŻYTKOWNIKÓW
+- Szybka nawigacja przełączanie między ofertami bez przeładowywania strony.
+- Możliwość zapisania interesujących ogłoszeń na później.
+
+6. STOS TECHNOLOGICZNY
+- Angular (v19)
+- Tailwind CSS

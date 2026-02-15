@@ -1,0 +1,47 @@
+<div class="bg-white border rounded-xl p-6 hover:shadow-lg transition-all duration-300 flex flex-col h-full group">
+  <div class="flex items-start justify-between mb-4">
+    <div class="flex items-center gap-4">
+      <div class="w-12 h-12 bg-gray-50 rounded-lg flex items-center justify-center overflow-hidden border">
+        <img [src]="job.company_logo || 'https://ui-avatars.com/api/?name=' + job.company_name" [alt]="job.company_name" class="max-w-full max-h-full object-contain"
+             (error)="handleImageError($event)">
+      </div>
+      <div>
+        <h3 class="font-bold text-gray-900 group-hover:text-blue-600 transition-colors line-clamp-1">{{ job.title }}</h3>
+        <p class="text-sm text-gray-500 font-medium">{{ job.company_name }}</p>
+      </div>
+    </div>
+    <button (click)="toggleFavorite.emit(job); $event.stopPropagation()" 
+            class="p-2 rounded-full hover:bg-gray-100 transition-colors group/fav"
+            [title]="isFavorite ? 'Usuń z ulubionych' : 'Dodaj do ulubionych'">
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" 
+           [class.fill-red-500]="isFavorite" [class.text-red-500]="isFavorite" 
+           [class.text-gray-300]="!isFavorite" [class.group-hover\/fav:text-red-400]="!isFavorite"
+           fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+      </svg>
+    </button>
+  </div>
+
+  <div class="flex flex-col gap-2 mb-4 mt-auto">
+    <div class="inline-flex items-center">
+      <span class="px-2.5 py-0.5 text-xs font-medium bg-blue-50 text-blue-700">
+        {{ job.candidate_required_location || 'Remote' }}
+      </span>
+    </div>
+    <div *ngIf="job.salary" class="inline-flex items-center">
+      <span class="px-2.5 py-0.5 text-xs font-medium bg-green-50 text-green-700">
+        {{ job.salary }}
+      </span>
+    </div>
+  </div>
+
+  <div class="flex items-center justify-between pt-4 border-t">
+    <span class="text-xs text-gray-400">Dodano: {{ job.publication_date | date:'shortDate' }}</span>
+    <a [routerLink]="['/jobs', job.id]" class="text-sm font-semibold text-blue-600 hover:text-blue-800 flex items-center gap-1 group/link transition-colors">
+      Szczegóły
+      <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4 transform group-hover\/link:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7" />
+      </svg>
+    </a>
+  </div>
+</div>
