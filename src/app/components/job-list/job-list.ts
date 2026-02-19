@@ -16,12 +16,11 @@ export class JobList implements OnInit {
   favorites = signal<JobOffer[]>([]);
   loading = signal<boolean>(true);
   error = signal<string | null>(null);
+  isLoggedIn = signal<boolean>(false);
 
-  // Pola wyszukiwania
   searchTerm = signal<string>('');
   selectedCity = signal<string>('');
 
-  // Automatycznie filtrowana lista
   filteredJobs = computed(() => {
     const term = this.searchTerm().toLowerCase();
     const city = this.selectedCity();
@@ -34,7 +33,6 @@ export class JobList implements OnInit {
     });
   });
 
-  // Lista unikalnych miast do wyboru w select
   cities = computed(() => {
     const allLocations = this.jobs().map(j => {
       return j.candidate_required_location.split(' (')[0].split(' - ')[0];
@@ -48,8 +46,13 @@ export class JobList implements OnInit {
   ) {}
 
   ngOnInit(): void {
+    this.checkLoginStatus();
     this.loadFavorites();
     this.loadJobs();
+  }
+
+  checkLoginStatus(): void {
+    this.isLoggedIn.set(!!this.localStorageService.getItem('auth_token'));
   }
 
   loadJobs(): void {
@@ -68,11 +71,17 @@ export class JobList implements OnInit {
   }
 
   loadFavorites(): void {
+    if (!this.isLoggedIn()) {
+      this.favorites.set([]);
+      return;
+    }
     const saved = this.localStorageService.getItem('favorites') || [];
     this.favorites.set(saved);
   }
 
   onToggleFavorite(job: JobOffer): void {
+    if (!this.isLoggedIn()) return;
+    
     const currentFavs = [...this.favorites()];
     const index = currentFavs.findIndex(f => f.id === job.id);
     

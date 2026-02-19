@@ -10,7 +10,7 @@
         <p class="text-sm text-gray-500 font-medium">{{ job.company_name }}</p>
       </div>
     </div>
-    <button (click)="toggleFavorite.emit(job); $event.stopPropagation()" 
+    <button *ngIf="isLoggedIn" (click)="toggleFavorite.emit(job); $event.stopPropagation()" 
             class="p-2 rounded-full hover:bg-gray-100 transition-colors group/fav"
             [title]="isFavorite ? 'Usuń z ulubionych' : 'Dodaj do ulubionych'">
       <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" 

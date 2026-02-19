@@ -16,8 +16,8 @@
       <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
         <div class="flex items-center gap-6">
           <div class="w-20 h-20 bg-white rounded-2xl flex items-center justify-center overflow-hidden border shadow-sm p-2">
-            <img [src]="job.company_logo" [alt]="job.company_name" class="max-w-full max-h-full object-contain"
-                 onerror="this.src='https://ui-avatars.com/api/?name=' + job.company_name + '&background=0D8ABC&color=fff'">
+            <img [src]="job.company_logo || 'https://ui-avatars.com/api/?name=' + job.company_name" [alt]="job.company_name" class="max-w-full max-h-full object-contain"
+                 (error)="handleImageError($event)">
           </div>
           <div>
             <h1 class="text-3xl font-bold text-gray-900">{{ job.title }}</h1>
@@ -25,7 +25,7 @@
           </div>
         </div>
         <div class="flex items-center gap-3">
-          <button (click)="toggleFavorite()" 
+          <button *ngIf="isLoggedIn" (click)="toggleFavorite()" 
                   [class.bg-red-50]="isFavorite()" [class.text-red-600]="isFavorite()"
                   [class.bg-gray-100]="!isFavorite()" [class.text-gray-600]="!isFavorite()"
                   class="p-3 rounded-xl hover:opacity-80 transition-all flex items-center gap-2 font-medium">

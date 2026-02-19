@@ -14,6 +14,7 @@ export class JobDetails implements OnInit {
   job: JobOffer | undefined;
   loading: boolean = true;
   favorites: JobOffer[] = [];
+  isLoggedIn: boolean = false;
 
   constructor(
     private route: ActivatedRoute,
@@ -22,6 +23,7 @@ export class JobDetails implements OnInit {
   ) {}
 
   ngOnInit(): void {
+    this.isLoggedIn = !!this.localStorageService.getItem('auth_token');
     const id = this.route.snapshot.paramMap.get('id');
     if (id) {
       this.jobService.getJobById(id).subscribe(data => {
@@ -29,11 +31,13 @@ export class JobDetails implements OnInit {
         this.loading = false;
       });
     }
-    this.favorites = this.localStorageService.getItem('favorites') || [];
+    if (this.isLoggedIn) {
+      this.favorites = this.localStorageService.getItem('favorites') || [];
+    }
   }
 
   toggleFavorite(): void {
-    if (!this.job) return;
+    if (!this.job || !this.isLoggedIn) return;
     const index = this.favorites.findIndex(f => f.id === this.job?.id);
     if (index > -1) {
       this.favorites.splice(index, 1);
@@ -44,6 +48,12 @@ export class JobDetails implements OnInit {
   }
 
   isFavorite(): boolean {
-    return !!this.job && this.favorites.some(f => f.id === this.job?.id);
+    return this.isLoggedIn && !!this.job && this.favorites.some(f => f.id === this.job?.id);
+  }
+
+  handleImageError(event: any): void {
+    if (this.job) {
+      event.target.src = `https://ui-avatars.com/api/?name=${encodeURIComponent(this.job.company_name)}&background=0D8ABC&color=fff`;
+    }
   }
 }

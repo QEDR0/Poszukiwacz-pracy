@@ -12,6 +12,7 @@ import { JobOffer } from '../../services/job';
 export class JobItem {
   @Input() job!: JobOffer;
   @Input() isFavorite: boolean = false;
+  @Input() isLoggedIn: boolean = false;
   @Output() toggleFavorite = new EventEmitter<JobOffer>();
 
   handleImageError(event: any): void {
